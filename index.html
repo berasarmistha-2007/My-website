@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Watchlist Wrapped 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>🎬 ScreenDiary</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collection">My Collection</a>
+        <a href="#add">Add Title</a>
+        <a href="#wrapped">My Wrapped</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">YOUR PERSONAL ENTERTAINMENT DIARY</p>
+        <h1>My Watchlist <span>Wrapped 2026</span></h1>
+        <p>Every story I watched, every character I loved, and every world I escaped into.</p>
+        <a href="#add" class="main-btn">+ Add Your First Watch</a>
+    </div>
+    <div class="hero-decoration">🍿</div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <span>🎥</span>
+        <h2 id="totalCount">0</h2>
+        <p>Total Watched</p>
+    </div>
+    <div class="stat-card">
+        <span>🎞️</span>
+        <h2 id="movieCount">0</h2>
+        <p>Movies</p>
+    </div>
+    <div class="stat-card">
+        <span>📺</span>
+        <h2 id="seriesCount">0</h2>
+        <p>Series & Dramas</p>
+    </div>
+    <div class="stat-card">
+        <span>⭐</span>
+        <h2 id="favoriteCount">0</h2>
+        <p>Favourites</p>
+    </div>
+</section>
+
+<section class="section" id="add">
+    <div class="section-heading">
+        <p class="tagline">SAVE YOUR MEMORIES</p>
+        <h2>Add to My Collection ✨</h2>
+        <p>Don't let a beautiful story become just a forgotten memory.</p>
+    </div>
+
+    <form id="watchForm" class="watch-form">
+        <input type="hidden" id="editId">
+
+        <div class="form-grid">
+            <div class="field">
+                <label>Movie / Series / Drama Name *</label>
+                <input type="text" id="title" placeholder="e.g. Queen of Tears" required>
+            </div>
+
+            <div class="field">
+                <label>Category *</label>
+                <select id="category" required>
+                    <option value="Movie">Movie</option>
+                    <option value="Series">Web Series</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Genre</label>
+                <input type="text" id="genre" placeholder="Romance, Thriller, Comedy...">
+            </div>
+
+            <div class="field">
+                <label>Release Year</label>
+                <input type="number" id="year" placeholder="2026" min="1900" max="2100">
+            </div>
+
+            <div class="field">
+                <label>Your Rating (out of 10)</label>
+                <select id="rating">
+                    <option value="0">Not rated</option>
+                    <option value="1">1 / 10</option>
+                    <option value="2">2 / 10</option>
+                    <option value="3">3 / 10</option>
+                    <option value="4">4 / 10</option>
+                    <option value="5">5 / 10</option>
+                    <option value="6">6 / 10</option>
+                    <option value="7">7 / 10</option>
+                    <option value="8">8 / 10</option>
+                    <option value="9">9 / 10</option>
+                    <option value="10">10 / 10</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Date Watched</label>
+                <input type="date" id="watchDate">
+            </div>
+
+            <div class="field">
+                <label>Watch Status</label>
+                <select id="status">
+                    <option value="Watched">Watched</option>
+                    <option value="Plan to Watch">Plan to Watch</option>
+                    <option value="Currently Watching">Currently Watching</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Poster Image URL (optional)</label>
+                <input type="url" id="poster" placeholder="Paste poster image link">
+            </div>
+
+            <div class="field full-width">
+                <label>Your Review / Memory</label>
+                <textarea id="review" rows="3" placeholder="What did you love about this story?"></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="main-btn" id="submitBtn">Add to My Diary +</button>
+        <button type="button" class="cancel-btn" id="cancelEdit" hidden>Cancel Edit</button>
+    </form>
+</section>
+
+<section class="section collection-section" id="collection">
+    <div class="section-heading">
+        <p class="tagline">A COLLECTION OF STORIES</p>
+        <h2>My Entertainment Diary 🍿</h2>
+        <p>All the worlds I've visited through a screen.</p>
+    </div>
+
+    <div class="filters">
+        <input type="search" id="searchInput" placeholder="🔍 Search a title...">
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Movie">Movies</option>
+            <option value="Series">Web Series</option>
+            <option value="Drama">Dramas</option>
+            <option value="Anime">Anime</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <select id="statusFilter">
+            <option value="All">All Status</option>
+            <option value="Watched">Watched</option>
+            <option value="Plan to Watch">Plan to Watch</option>
+            <option value="Currently Watching">Currently Watching</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="newest">Newest Added</option>
+            <option value="rating">Highest Rated</option>
+            <option value="az">Name A–Z</option>
+        </select>
+
+        <label class="favorite-filter">
+            <input type="checkbox" id="favoriteFilter"> ❤️ Favourites only
+        </label>
+    </div>
+
+    <div id="watchGrid" class="watch-grid"></div>
+    <p id="emptyMessage" class="empty-message">Your diary is waiting for its first story! 🎬</p>
+</section>
+
+<section class="wrapped-section" id="wrapped">
+    <p class="tagline">YOUR YEAR IN STORIES</p>
+    <h2>✨ My 2026 Wrapped ✨</h2>
+    <p class="wrapped-subtitle">A little look back at your entertainment year.</p>
+
+    <div class="wrapped-grid">
+        <div class="wrapped-card">
+            <span>🎬</span>
+            <p>Stories watched</p>
+            <h2 id="wrappedTotal">0</h2>
+        </div>
+        <div class="wrapped-card">
+            <span>💖</span>
+            <p>Favourite stories</p>
+            <h2 id="wrappedFavorites">0</h2>
+        </div>
+        <div class="wrapped-card">
+            <span>⭐</span>
+            <p>Average rating</p>
+            <h2 id="averageRating">—</h2>
+        </div>
+        <div class="wrapped-card">
+            <span>🎭</span>
+            <p>Top genre</p>
+            <h2 id="topGenre">—</h2>
+        </div>
+    </div>
+
+    <p class="wrapped-note" id="wrappedMessage">
+        Every story leaves a little memory behind. 💜
+    </p>
+</section>
+
+<footer>
+    <h2>ScreenDiary 🎬</h2>
+    <p>Made with love, popcorn, and a little obsession with stories.</p>
+    <p>My personal entertainment diary | 2026</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
